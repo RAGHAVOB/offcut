@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offcut — Shared cutting studio</title><meta name="description" content="Plan a batch of rectangular parts across leftover plywood from multiple workshops. Compare layouts, replace lost supply and export scale SVGs.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="studio.css"><script type="module" src="studio.js"></script>
+<script>if(location.hostname.endsWith('.vercel.app')){window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};const s=document.createElement('script');s.src='/_vercel/insights/script.js';s.defer=true;document.head.append(s)}</script>
+</head><body>
+<header><div class="brand"><img src="mark.svg" width="35" height="35" alt="">Offcut</div>
+<nav><button class="selected" id="home">Studio</button><button id="inventory">Inventory</button><button id="log">Agent log</button><button id="peer" onclick="window.open('./peer.html','_blank','noopener')">Peer console ↗</button></nav>
+<div class="end"><button class="plain" id="undo" title="Undo last change" aria-label="Undo last change" disabled data-icon="undo"></button><button id="chat" aria-controls="assistant" data-icon="chat">Ask agents</button></div></header>
+<main>
+<div class="heading"><div><div class="eyebrow">CUTTING STUDIO &nbsp; / &nbsp; JOB 01</div><h1 id="name">Exhibition signs</h1></div>
+<div class="end"><button id="about" class="plain" data-icon="info">How it works</button><button id="export" data-icon="export">Export plan</button></div></div>
+<div class="work">
+<form class="card" id="brief"><div class="title"><b data-icon="tune">Job settings</b><button type="button" class="text" id="reset">Reset</button></div>
+<label>Project<select id="preset"><option>Exhibition signs</option><option>Desk labels</option><option>Shelf dividers</option><option>Custom panels</option></select></label>
+<div class="pair"><label>Width<span class="field"><input id="w" type="number" required min="10" max="5000"><i>mm</i></span></label><label>Height<span class="field"><input id="h" type="number" required min="10" max="5000"><i>mm</i></span></label></div>
+<div class="pair"><label>Quantity<span class="field"><input id="qty" type="number" required min="1" max="200"><i>pcs</i></span></label><label>Cut gap<span class="field"><input id="gap" type="number" required min="0" max="20"><i>mm</i></span></label></div>
+<label class="switch">Allow 90° rotation<input id="rotate" type="checkbox"></label>
+<label>Optimize for<select id="mode"><option value="area">Least unused material</option><option value="stops">Fewest pickups</option></select></label>
+<button class="primary" id="run" data-icon="run">Run agents</button>
+</form>
+<section class="card viewport"><div class="cap"><div class="row"><span class="dot"></span><b id="result" aria-live="polite">Planning</b></div><div class="segment"><button id="iso" class="active" data-icon="box">3D</button><button id="flat" data-icon="flat">2D</button></div></div>
+<div id="art"></div><div class="tools"><div id="sheetnav"></div><div class="row"><button class="tool" data-icon="minus" title="Zoom out" aria-label="Zoom out" id="minus"></button><button class="tool" id="fit" title="Reset view">100%</button><button class="tool" data-icon="plus" title="Zoom in" aria-label="Zoom in" id="plus"></button><button class="tool" id="full" data-icon="full" title="Expand workspace" aria-label="Expand workspace"></button></div></div>
+<div class="metrics" id="metrics"></div></section></div>
+<section class="network"><div class="title"><b data-icon="network">Workshop network <span class="badge" id="count"></span></b><button class="plain" id="add" data-icon="plus">Add sheet</button></div>
+<div class="bids" id="bids"></div>
+<div class="foot"><span id="summary"></span><button class="text" id="inspect">View agent log ↗</button></div></section></main>
+<dialog id="panel"><div class="title"><h2 id="panelTitle"></h2><button class="plain" data-icon="close" aria-label="Close" id="dismiss"></button></div><div id="content"></div></dialog>
+<dialog id="assistant" aria-label="Ask agents"><div class="title"><h2>Ask agents</h2><button class="plain" data-icon="close" aria-label="Close chat" id="closeChat"></button></div>
+<p>Optional model chat sends your questions and requested job data to your chosen provider. Your provider may charge you. The studio works without a key.</p>
+<div id="assistant-status" role="status">Connecting…</div><div id="agent-app"><div data-ns-slot="header"></div><details><summary>Model settings</summary><div data-ns-slot="settings"></div></details><details><summary>Network</summary><div data-ns-slot="agents"></div></details><div data-ns-slot="chat"></div></div></dialog>
+<div id="toast" role="status" hidden></div></body></html>

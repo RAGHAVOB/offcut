@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Offcut · Peer console</title><link rel="stylesheet" href="studio.css"><link rel="icon" href="mark.svg">
+<style>main{max-width:880px;margin:6vh auto}article{padding:24px}h1{margin-bottom:15px}p{line-height:1.6;color:#babebf;margin:10px 0 18px}a{color:var(--lime)}.pair{margin:18px 0}form .primary{width:100%}.metrics{border-radius:10px}#out{margin-top:18px}pre{white-space:pre-wrap;max-height:250px;overflow:auto;background:#111;padding:15px}summary{margin-top:15px}h2{margin-bottom:12px}</style>
+<header><div class="brand"><img src="mark.svg" alt="">Offcut</div><a href="/">Cutting studio</a></header>
+<main><div class="eyebrow">DEVELOPER TOOLS &nbsp; / &nbsp; PEER CONSOLE</div><h1>Ask another site for a plan</h1><article class="card"><form>
+<label>Offcut site origin<input id="host" type="url" required></label>
+<div class="pair" style="grid-template-columns:repeat(3,1fr)"><label>Width (mm)<input type="number" required min="10" max="5000" value="180" id="width"></label><label>Height (mm)<input type="number" required min="10" max="5000" value="90" id="height"></label><label>Pieces<input type="number" required min="1" max="200" value="24" id="quantity"></label></div>
+<p>Allow this page to fetch the selected site's manifest, load its action bridge and submit these three numbers. Use only a trusted Offcut site. Its public sample stock is used. Your studio inventory stays private.</p><button class="primary">Allow & request plan ↗</button></form></article><article id="out" class="card" aria-live="polite">Ready to discover a network.</article></main>
+<script type="module">
+import {quote} from './peer.js'
+const $=id=>document.getElementById(id)
+$('host').value=location.origin
+document.querySelector('form').onsubmit=async e=>{
+ e.preventDefault()
+ const btn=document.querySelector('button'),out=$('out')
+ btn.disabled=true;out.textContent='Discovering network and querying its read-only tools…'
+ try{
+ const {report,tools}=await quote($('host').value.replace(/\/$/,''),Object.fromEntries(['width','height','quantity'].map(k=>[k,+$(k).value])))
+ const p=report.leastArea
+ out.innerHTML='<h2 class="green">Plan received</h2><p></p><div class="metrics"></div><details><summary>Inspect response JSON</summary><pre></pre></details>'
+ out.querySelector('p').textContent='Manifest → Action bridge → '+tools.join(' / ')
+ for(let [name,v] of [['Placed',p.made],['Utilization',p.utilizationPercent+'%'],['Pickups',p.stops],['Shortfall',p.shortfall]]){
+ let d=document.createElement('div');d.innerHTML='<span>'+name+'</span><b></b>';d.querySelector('b').textContent=v;out.querySelector('.metrics').append(d)
+ }
+ out.querySelector('pre').textContent=JSON.stringify(report,null,2)
+ }catch(err){out.textContent='Request failed. '+err.message}finally{btn.disabled=false}
+}
+</script></html>
