@@ -1,0 +1,29 @@
+name: Studio checks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check allocation, geometry and peer boundaries
+        run: node --test tests/solver.test.js
+      - name: Get the challenge checker
+        uses: actions/checkout@v4
+        with:
+          repository: cognizant-ai-labs/agentic-web
+          ref: 59efd7299d35fc4b49153d3c8436178a2c523254
+          path: reference
+          persist-credentials: false
+      - name: Check the public site with the official scripted browser tests
+        run: node reference/conformance/check_site.mjs https://offcut-relay-ten.vercel.app/ --scripted-only
