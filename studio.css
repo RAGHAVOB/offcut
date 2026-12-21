@@ -36,3 +36,4 @@ dialog{padding:24px;width:min(510px,94vw);max-height:90dvh;overflow:auto;color:v
 @media(max-width:840px){nav{gap:2px}nav button{padding:0 6px;font-size:12px}header{gap:5px}}
 @media(max-width:520px){.tools{display:flex;gap:5px;padding:8px;justify-content:center}.tools .row{margin:0}.viewport:not(.expanded){height:396px}#art{inset:36px 0 146px}#sheetnav{justify-content:center}.tools .row .tool{padding:0 5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.brand .relay{color:var(--lime);font-weight:400;letter-spacing:-1px;margin-left:-3px}@media(max-width:950px){header{gap:7px}nav{gap:3px}.brand{font-size:23px}}@media(max-width:480px){.brand{font-size:21px;gap:6px}.brand img{width:26px}#chat{padding:0 8px}#undo{padding:0 2px}}
