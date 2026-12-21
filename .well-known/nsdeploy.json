@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "offcut",
+      "front_man": "coordinator",
+      "aliases": [
+        "offcut",
+        "coordinator"
+      ],
+      "url": "offcut"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
