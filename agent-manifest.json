@@ -12,23 +12,26 @@
         "cutting-stock"
       ],
       "sample_queries": [
-        "How many signs can the workshops cut together?",
-        "Compare the fewest pickups against the least unused area.",
-        "Set the quantity to 32 and replan.",
-        "Which workshop can we lose and still finish?"
+        "How does the current plan work?",
+        "Which workshop can we lose and still finish?",
+        "Ask each workshop what it can cut.",
+        "Set the quantity to 32 and replan."
       ]
     }
   ],
   "llm_router": {
-    "base_url": "https://api.otari.ai/api/v1",
+    "base_url": "https://offcut-relay-ten.vercel.app/api/v1",
+    "publisher_funded": true,
     "mock": false,
     "byok_router": "https://api.otari.ai/api/v1"
   },
-  "allowed_peers": [],
+  "allowed_peers": [
+    "https://offcut-relay-ten.vercel.app"
+  ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "This site exports public calculations and sample inventory only."
+    "note": "Closed: agents may contact this origin only, where the sample workshops publish their own networks. This site exports public calculations and sample inventory only."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
