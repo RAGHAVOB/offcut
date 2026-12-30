@@ -152,6 +152,8 @@ node conformance/check_site.mjs https://offcut-relay-ten.vercel.app/
 
 The checker also passes on each address under `/workshops/`. Its model request reaches the scripted guide, so a pass does not show how a particular AI model behaves.
 
+A [scheduled check](.github/workflows/monitor.yml) asks the public site, each sample workshop and the guide for an answer every four hours.
+
 ## Practical limits
 
 The planner handles one rectangular part size per job, up to 200 pieces and 24 sheets. The 3D stack previews at most four sheets. Use the sheet selector or export to inspect the rest. Verify measurements, stock condition, grain, kerf and machine settings before cutting. SVGs contain nominal outlines only. The sample workshops share one origin. Separate origins work the same way after consent, and the steps above show how to try that.
