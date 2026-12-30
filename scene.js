@@ -26,7 +26,7 @@ export function scene(plan,index,flat,zoom,angle){
  const N=shown.length,spread=N>1?Math.min(76,168/(N-1)):0
  const a=flat?1:Math.cos(angle),b=flat?0:-Math.sin(angle)*.55,c=flat?0:Math.sin(angle),d=flat?1:Math.cos(angle)*.55
  const X=s=>a*s.w+c*s.h,Y=s=>d*s.h-b*s.w
- const k=Math.min((flat?625:545)/Math.max(...shown.map(X)),(376-spread*(N-1))/Math.max(...shown.map(Y)))
+ const k=Math.min((flat?585:545)/Math.max(...shown.map(X)),(376-spread*(N-1))/Math.max(...shown.map(Y)))
  let out='<svg role="img" aria-label="Cut plan. Select a layer to inspect a sheet." viewBox="0 0 840 428"><defs><image id="oak" href="'+grain+'" width="1" height="1" preserveAspectRatio="none"/><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V10" stroke="#322419" stroke-opacity=".5" stroke-width="2"/></pattern></defs><g transform="translate(420 213) scale('+zoom+')">'
  for(let i=N-1;i>=0;i--){
  const s=shown[i],sid=plan.sheets.indexOf(s),w=s.w*k,h=s.h*k,dy=(i-(N-1)/2)*spread
