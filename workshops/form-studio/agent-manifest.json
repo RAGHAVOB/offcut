@@ -1,0 +1,52 @@
+{
+  "brand": "Form Studio",
+  "networks": [
+    {
+      "name": "form_studio",
+      "front_man": "form_studio_desk",
+      "hocon": "./workshop.network.json",
+      "description": "Quotes how many identical rectangles fit on the leftover 6 mm plywood at Form Studio. Partial offers welcome.",
+      "tags": [
+        "fabrication",
+        "offcuts",
+        "plywood"
+      ],
+      "sample_queries": [
+        "What leftover sheets do you have?",
+        "How many 180 x 90 mm pieces can you cut?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://offcut-relay-ten.vercel.app/api/v1",
+    "publisher_funded": true,
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This workshop calls no other site. Any site may ask it for a quote."
+  },
+  "theme": {
+    "primary": "#425d21"
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_stock",
+      "quote_parts"
+    ]
+  }
+}

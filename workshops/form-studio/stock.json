@@ -1,0 +1,12 @@
+{
+  "format": "offcut/1",
+  "material": "plywood-6mm",
+  "workshop": "Form Studio",
+  "sheets": [
+    {
+      "ref": "A1",
+      "w": 565,
+      "h": 295
+    }
+  ]
+}

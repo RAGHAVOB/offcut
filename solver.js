@@ -1,7 +1,9 @@
 // All dimensions are integral millimetres. One offer represents one sheet at one stop.
+// Each sample workshop publishes its own agent site in this folder. Its stock.json is the
+// source of its offers. The sizes here let the page draw a card before the workshop answers.
 export const stock = [
- ['Form Studio',565,295],['Oak & Pin',390,380],['Layer Works',480,290],['Bench Five',645,352]
-].map(([name,w,h],i)=>({id:i+1,name,w,h,active:true,sample:true}))
+ ['Form Studio',565,295,'form-studio'],['Oak & Pin',390,380,'oak-and-pin'],['Layer Works',480,290,'layer-works'],['Bench Five',645,352,'bench-five']
+].map(([name,w,h,slug],i)=>({id:i+1,name,w,h,active:true,sample:true,site:'/workshops/'+slug+'/',ref:'A1'}))
 export function example(){return {w:180,h:90,qty:24,gap:3,rotate:true,mode:'area',sheets:structuredClone(stock)}}
 export const trim=5
 export function valid(x,min=1,max=5000){return Number.isSafeInteger(x)&&x>=min&&x<=max}
@@ -34,6 +36,20 @@ export function bid(s,j){
  }
  return {...s,...best}
 }
+// Never trust an offer because a workshop sent it. Recheck every rectangle against the
+// sheet, the margin, the gap and the requested size. Returns '' or the reason to refuse it.
+export function refuse(o,j){
+ if(!valid(o.w,20)||!valid(o.h,20))return 'sheet size is not usable'
+ if(!Number.isSafeInteger(o.cap)||o.cap<0||o.cap*j.w*j.h>o.w*o.h)return 'capacity exceeds the sheet area'
+ if(!Array.isArray(o.parts)||o.parts.length!==Math.min(o.cap,j.qty))return 'layout does not match the capacity'
+ for(const [i,p] of o.parts.entries()){
+  if(![p.x,p.y,p.w,p.h].every(Number.isSafeInteger))return 'layout is not in whole millimetres'
+  if(!(p.w===j.w&&p.h===j.h||j.rotate&&p.w===j.h&&p.h===j.w))return 'a piece has the wrong size'
+  if(p.x<trim||p.y<trim||p.x+p.w>o.w-trim||p.y+p.h>o.h-trim)return 'a piece crosses the sheet margin'
+  for(let k=0;k<i;k++){const q=o.parts[k];if(p.x<q.x+q.w+j.gap&&q.x<p.x+p.w+j.gap&&p.y<q.y+q.h+j.gap&&q.y<p.y+p.h+j.gap)return 'two pieces are closer than the cut gap'}
+ }
+ return ''
+}
 // Bounded dynamic programming across independent bids. Keep the best portfolio per quantity.
 export function choose(j,offers){
  const scores=[{area:0,sheets:[]}]
@@ -53,9 +69,10 @@ export function choose(j,offers){
 }
 export function solve(j){check(j);return choose(j,j.sheets.filter(s=>s.active).map(s=>bid(s,j)))}
 export function summary(p){return {made:p.made,shortfall:p.short,unusedSquareMm:p.area-p.used,utilizationPercent:p.yield,stops:p.sheets.length,allocations:p.sheets.map(s=>({name:s.name,id:s.id,count:s.parts.length}))}}
-export function analyze(j){
+// Pass the offers already received to compare those. Otherwise estimate from listed sizes.
+export function analyze(j,offers){
  check(j)
- const bids=j.sheets.filter(s=>s.active).map(s=>bid(s,j))
+ const bids=offers||j.sheets.filter(s=>s.active).map(s=>bid(s,j))
  return {leastArea:summary(choose({...j,mode:'area'},bids)),fewestPickups:summary(choose({...j,mode:'stops'},bids)),outages:bids.map(b=>({without:b.name,...summary(choose(j,bids.filter(o=>o!==b)))}))}
 }
 export function svg(s){

@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "bench_five"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
