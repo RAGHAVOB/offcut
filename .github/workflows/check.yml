@@ -16,14 +16,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Check allocation, geometry and peer boundaries
-        run: node --test tests/solver.test.js
+      - name: Check allocation, geometry, offers and agents
+        run: node --test tests/*.test.js
+      - name: Check that the sample workshop sites are current
+        run: node scripts/workshops.mjs --check
       - name: Get the challenge checker
         uses: actions/checkout@v4
         with:
           repository: cognizant-ai-labs/agentic-web
-          ref: 59efd7299d35fc4b49153d3c8436178a2c523254
+          ref: 7d00d2bb923befe3646601a513a8fcd0c816bb74
           path: reference
           persist-credentials: false
+      - name: Check this commit with the official browser tests
+        run: |
+          node serve.js &
+          sleep 2
+          node reference/conformance/check_site.mjs http://127.0.0.1:4173/ --local-site
+          node reference/conformance/check_site.mjs http://127.0.0.1:4173/workshops/form-studio/ --local-site
       - name: Check the public site with the official scripted browser tests
         run: node reference/conformance/check_site.mjs https://offcut-relay-ten.vercel.app/ --scripted-only
